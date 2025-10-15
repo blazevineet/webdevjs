@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>color changer</title>
+    <style>
+      
+        .button{
+            height: 100px;
+            width: 100px;
+            
+        }
+        #button1{
+            background-color: aqua;
+        }
+         #button2{
+            background-color: blue;
+        }
+         #button3{
+            background-color: red;
+        }
+         #button4{
+            background-color:plum;
+        }
+        .but{
+            margin-left: 350px;
+        }
+
+
+    </style>
+</head>
+
+
+<body>
+    <div id="head">
+        <h1 >
+            click to change the color of background
+        </h1 clas>
+        <div class="but">
+            <button class="button"  id="button1"></button>
+        <button class="button" id="button2"></button>
+        <button class="button" id="button3"></button>
+        <button class="button" id="button4"></button>
+        </div>
+        
+
+        </span>
+    </div>
+    <script>
+        document.querySelector("#button1").addEventListener('click',function(){
+            document.body.style.backgroundColor="aqua"
+        })
+        document.querySelector("#button2").addEventListener('click',function(){
+            document.body.style.backgroundColor="blue"
+        })
+        document.querySelector("#button3").addEventListener('click',function(){
+            document.body.style.backgroundColor="red"
+        })
+        document.querySelector("#button4").addEventListener('click',function(){
+            document.body.style.backgroundColor="plum"
+        })
+    </script>
+
+</body>
+
+</html>

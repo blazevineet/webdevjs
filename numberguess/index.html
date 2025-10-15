@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>guessnum
+
+    </title>
+    <style>
+        body {
+            background-color: azure;
+        }
+
+        .container {
+            background-color: bisque;
+            height: 80vh;
+            width: 30vw;
+            border: 2px solid black;
+            margin-left: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #input {
+            height: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Number Guessing Game</h2>
+        <p>Try and guess the number between 1 to 100</p>
+        <p>You have 10 attemps to guess the number</p>
+        <h1>Guess A Number</h1>
+        <form action="">
+            <label for=""></label>
+            <input type="text" id="input">
+        </form>
+        <br>
+        <button id="button"> submit</button>
+        <h3 id="result"></h3>
+        <br>
+        <p>previous guesses</p>
+        <p id="list"></p>
+        <span id="remaining">Guesses remaining:10</span>
+        <span id="starover"></span>
+
+
+
+
+
+    </div>
+    <script>
+        let num = Math.floor(Math.random() * 100) + 1;
+        let number = []
+        let max = 10;
+
+        document.querySelector("#button").addEventListener('click', function () {
+            let guessnum = parseInt(document.querySelector("#input").value);
+            if ( guessnum < 0 || guessnum > 100 || isNaN(guessnum)) {
+                document.querySelector("#result").innerHTML = "Enter a Valid Number"
+                return
+            }
+
+            if (guessnum === num) {
+                const remaining = max - number.length;
+                document.querySelector("#remaining").textContent = `guesses remaining :${remaining}`
+                document.querySelector("#result").innerHTML = "You have guessed correct number" + num;
+                document.querySelector("#button").disabled = true;
+
+
+                number.push(guessnum)
+
+
+
+
+
+
+            }
+            else {
+                number.push(guessnum)
+
+                const remaining = max - number.length;
+                document.querySelector("#list").innerText = number.join(',');
+                document.querySelector("#result").innerHTML = 'you have guessed wrong'
+                document.querySelector("#remaining").textContent = `guesses remaining :${remaining}`
+                document.querySelector("#input").value='';
+                document.querySelector("#input").focus();
+
+                if (remaining === 0) {
+                    document.querySelector("#result").innerHTML = "You have exhaustedalll attempt Number was" + num;
+                    document.querySelector("#button").disabled = true;
+                    
+
+
+                }
+            }
+            
+
+
+
+
+
+        })
+
+    </script>
+
+</body>
+
+</html>
